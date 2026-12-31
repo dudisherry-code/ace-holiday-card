@@ -23,22 +23,24 @@ const playPace = () => PLAY_PACE / speed();
 /** Chapters of the main journey, as positions to jump to. */
 const CHAPTERS = SCENES[0].steps.map((x, i) => ({ i, name: x.chapter })).filter((x) => x.name) as { i: number; name: string }[];
 
-export const openDemo = () => window.dispatchEvent(new CustomEvent('demo-mode', { detail: true }));
+/** “Watch the walkthrough”: opens the bar and plays the main journey right away. */
+export const openDemo = () => window.dispatchEvent(new CustomEvent('demo-mode', { detail: 'play' }));
 const startsInDemo = () => new URLSearchParams(location.search).has('demo') || location.hash === '#demo';
 
 export function DemoController() {
-  const [on, setOn] = useState(startsInDemo);
+  // ?demo opens the bar paused (for presenting step by step); the menu and the notice autoplay.
+  const [on, setOn] = useState<false | 'paused' | 'play'>(() => (startsInDemo() ? 'paused' : false));
   useEffect(() => {
-    const f = (e: Event) => setOn(!!(e as CustomEvent<boolean>).detail);
+    const f = (e: Event) => { const v = (e as CustomEvent<boolean | 'play'>).detail; setOn(v === 'play' ? 'play' : v ? 'paused' : false); };
     window.addEventListener('demo-mode', f);
     return () => window.removeEventListener('demo-mode', f);
   }, []);
-  return on ? <DemoBar exit={() => setOn(false)} /> : null;
+  return on ? <DemoBar key={on} autoplay={on === 'play'} exit={() => setOn(false)} /> : null;
 }
 
 type Pos = { scene: number; done: number };
 
-function DemoBar({ exit }: { exit: () => void }) {
+function DemoBar({ exit, autoplay }: { exit: () => void; autoplay: boolean }) {
   const pos = useRef<Pos>({ scene: 0, done: 0 });
   const token = useRef({ cancelled: false });
   const busy = useRef<null | 'step' | 'rebuild'>(null);
@@ -137,14 +139,14 @@ function DemoBar({ exit }: { exit: () => void }) {
   // Start from a fresh session, and leave interactive mode as it was found.
   useEffect(() => {
     document.body.classList.add('demo-mode');
-    rebuild(0, 0);
+    rebuild(0, 0).then((ok) => { if (ok && autoplay) play(); });
     return () => {
       playing.current = false; token.current.cancelled = true;
       document.body.classList.remove('demo-mode');
       window.dispatchEvent(new CustomEvent('demo-ring', { detail: null }));
       setPace(1); hideCursor();
     };
-  }, [rebuild]);
+  }, [rebuild]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Tab and Shift+Tab move through the demo. Only while this bar exists.
   useEffect(() => {

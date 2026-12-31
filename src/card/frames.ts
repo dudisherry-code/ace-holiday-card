@@ -139,9 +139,15 @@ export const SIZE_K = { S: 0.86, M: 1, L: 1.12 } as const;
 export function frameText(card: Card, f: Frame, greeting: string, to?: string) {
   const box = frac(f, f.text);
   const k = SIZE_K[card.size] * (card.scale?.greeting ?? 1);
-  const g = fitText(greeting, card.font, box.w * 0.94, f.greet * k, 3.4, 3);
+  const fitGreeting = (max: number) => fitText(greeting, card.font, box.w * 0.94, max, 3.4, 3);
+  let g = fitGreeting(f.greet * k);
   const sigSize = 2.5 * (card.scale?.signature ?? 1);
   const sig = card.signature ? fitText(card.signature, 'italic', box.w, sigSize, 1.6, 2) : null;
   const ded = to ? fitText(`For ${to}`, 'italic', box.w * 0.9, 3.3, 1.8, 1) : null;
+  // A name adds a line. The greeting gets smaller until everything fits, so the signature never reaches the art below.
+  if (ded) {
+    const height = () => ded.size * 1.25 + g.size * 1.08 * g.lines.length + 0.16 + (sig ? sig.size * 1.3 * sig.lines.length + 1.5 : 0) + 3;
+    while (height() > box.h * 100 && g.size > 3.4) g = fitGreeting(g.size - 0.2);
+  }
   return { box, greeting: g, signature: sig, dedication: ded };
 }

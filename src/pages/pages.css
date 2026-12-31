@@ -171,6 +171,8 @@
 .wa-side { container-type: inline-size; }
 .wa-filters { overflow-x: auto; scrollbar-width: none; }
 .wa-filters span { flex: none; }
+/* A narrow chat list shows three filters, not a chip cut mid-word. */
+@container (max-width: 330px) { .wa-filters span:last-child { display: none; } }
 @container (max-width: 260px) {
   .wa-item { gap: 10px; padding: 0 8px; margin: 0 4px; }
   .wa-av { width: 38px; height: 38px; font-size: 13px; }
