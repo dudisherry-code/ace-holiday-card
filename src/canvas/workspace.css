@@ -8,7 +8,7 @@
 .ws-stage.is-cropping .card-photos { cursor: grab; }
 .ws-stage.is-cropping .card-photos:active { cursor: grabbing; }
 .ws-hint { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; margin: 0; font-size: var(--fs-label); color: var(--text-muted); }
-.ws-layers { display: flex; justify-content: center; gap: 8px; padding: 10px 12px 14px; }
+.ws-layers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 12px 14px; }
 
 /* Contextual toolbar: docked above the card on a single row.
    It scrolls sideways if the canvas is narrow, and never covers the card. */

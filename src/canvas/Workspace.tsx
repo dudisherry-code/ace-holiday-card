@@ -58,12 +58,13 @@ export function Workspace() {
   useLayoutEffect(() => {
     const el = stage.current; if (!el) return;
     const ro = new ResizeObserver(() => {
-      const w = Math.min(el.clientWidth - 64, (el.clientHeight - 170) * 1.25, 760);
-      setWidth(Math.max(300, Math.round(w)));
+      // Painted frames are square, the other cards are 5:4.
+      const tall = el.querySelector('.card.is-frame') ? el.clientHeight - 92 : (el.clientHeight - 170) * 1.25;
+      setWidth(Math.max(300, Math.round(Math.min(el.clientWidth - 64, tall, 760))));
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [card]);
 
   useEffect(() => { setCrop(false); }, [sel]);
 

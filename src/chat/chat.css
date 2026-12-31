@@ -139,7 +139,7 @@
 .chat-disclaimer { margin: 0; padding: 10px 0 12px; text-align: center; font-size: var(--fs-fine); color: var(--text-secondary); }
 
 /* Split with the canvas or sending plan */
-.ace-split { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(340px, 38%) minmax(0, 1fr); }
+.ace-split { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(340px, 38%) minmax(0, 1fr); }
 .ace-split > .chat-pane { position: relative; border-right: 1px solid var(--border-strong); min-width: 0; }
 .ace-split .chat-col, .ace-split .chat-composer { width: auto; max-width: none; margin-left: 20px; margin-right: 20px; }
 .ace-split .msg-user { max-width: 88%; }
