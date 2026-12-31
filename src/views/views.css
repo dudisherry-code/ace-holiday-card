@@ -1,0 +1,27 @@
+.aview { position: absolute; inset: 0; overflow-y: auto; padding: 28px 40px; }
+.aview h1 { margin: 0 0 20px; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-medium); }
+.aview-empty { color: var(--text-muted); }
+.lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.lib-item { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+.lib-item > :first-child { grid-column: 1 / -1; }
+.lib-open { padding: 0; border-radius: 8px; }
+.lib-item figcaption { display: flex; flex-direction: column; font-size: var(--fs-control); min-width: 0; }
+.lib-item figcaption b { font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-item figcaption span { font-size: var(--fs-label); color: var(--text-muted); }
+.lib-video { position: relative; width: max-content; }
+.lib-video svg { position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; color: #fff; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); }
+.sch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 720px; }
+.sch-item { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 12px 14px; }
+.sch-item > svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
+.sch-item div { flex: 1; display: flex; flex-direction: column; }
+.sch-item b { font-weight: var(--fw-medium); }
+.sch-item span { font-size: var(--fs-label); color: var(--text-muted); }
+.sch-item { flex-direction: column; align-items: stretch !important; padding: 0 !important; }
+.sch-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border-radius: inherit; }
+.sch-row > div { flex: 1; display: flex; flex-direction: column; }
+.sch-row span { color: var(--text-muted); font-size: var(--fs-label); }
+.sch-caret { width: 16px; height: 16px; color: var(--text-muted); transition: transform var(--motion-fast); }
+.sch-row[aria-expanded="true"] .sch-caret { transform: rotate(180deg); }
+.sch-detail { padding: 0 14px 14px 46px; display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-control); }
+.sch-detail p { margin: 0; color: var(--text-muted); }
+.sch-item.is-paused b { color: var(--text-muted); }

@@ -1,0 +1,28 @@
+/* Holiday photo effects: visual previews, before and after */
+.fx { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; }
+.fx-tile { display: flex; flex-direction: column; gap: 3px; padding: 5px 5px 8px; border-radius: 10px; background: var(--surface-muted); border: 2px solid transparent; text-align: left; cursor: pointer; }
+.fx-tile:hover { border-color: var(--border-strong, var(--border)); }
+.fx-tile.is-on { border-color: var(--text); }
+.fx-tile img, .fx-custom-ico { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 7px; }
+.fx-custom-ico { display: grid; place-items: center; background: var(--surface); border: 1px dashed var(--border); color: var(--text-muted); }
+.fx-custom-ico svg { width: 22px; height: 22px; }
+.fx-tile b { font-weight: var(--fw-medium); font-size: var(--fs-label); margin: 3px 3px 0; }
+.fx-tile small { font-size: var(--fs-fine); color: var(--text-muted); line-height: 1.35; margin: 0 3px; }
+.fx-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fx-compare figure { margin: 0; position: relative; }
+.fx-compare img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; }
+.fx-compare figcaption { position: absolute; left: 8px; bottom: 8px; background: rgb(0 0 0 / 0.6); color: #fff; font-size: var(--fs-fine); padding: 2px 8px; border-radius: 99px; }
+.fx-gen { position: relative; border-radius: 10px; overflow: hidden; max-width: 360px; }
+.fx-gen img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; filter: blur(6px) saturate(0.7); transform: scale(1.05); }
+.fx-gen span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; color: #fff; font-weight: var(--fw-medium); text-shadow: 0 1px 6px rgb(0 0 0 / 0.5); }
+.fx-gen span svg { width: 16px; height: 16px; animation: fx-pulse 1.2s ease-in-out infinite; }
+@keyframes fx-pulse { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .fx-gen span svg { animation: none; } }
+.fx-fine { display: flex; align-items: center; gap: 6px; font-size: var(--fs-label); color: var(--text-muted); margin: 0; }
+.fx-fine svg { width: 13px; height: 13px; }
+.fx-form { margin: 0; }
+.fx .row-actions { flex-wrap: wrap; }
+.pop-fx { width: 100%; }
+.pop-fx .fx { margin-top: 0; }
+.pop-fx .fx-grid { grid-template-columns: repeat(3, 1fr); }

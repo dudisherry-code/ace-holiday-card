@@ -1,0 +1,125 @@
+/* Homepage composer. Measured from screenshot 02: 760 px wide, 16 px radius, 16/28 text. */
+.composer {
+  width: var(--content-w); max-width: calc(100% - 48px);
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-raised);
+  padding: 14px 12px 12px;
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; z-index: var(--z-composer);
+}
+
+.composer-attachments { display: flex; gap: var(--s-2); padding: 2px 5px 0; }
+
+/* Text field with inline ghost text. The mirror sits behind a transparent textarea. */
+.composer-input { position: relative; padding: 0 5px; }
+.composer-input textarea,
+.composer-mirror {
+  font-size: var(--fs-composer); line-height: var(--lh-composer);
+  white-space: pre-wrap; overflow-wrap: break-word;
+  padding: 0; margin: 0; border: 0; width: 100%;
+  letter-spacing: normal;
+}
+.composer-input textarea {
+  position: relative; display: block; resize: none; background: transparent; min-height: 28px;
+  color: var(--text); caret-color: var(--text); overflow-y: auto;
+}
+.composer-input textarea::placeholder { color: var(--text-secondary); }
+.composer-input textarea:focus-visible { outline: none; }
+.composer-mirror { position: absolute; inset: 0 5px; pointer-events: none; color: transparent; }
+.ghost { color: var(--text-secondary); }
+
+/* Predictive suggestions */
+.suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: 0 3px; animation: rise var(--motion-base) var(--ease-out); }
+.suggestions-label { display: inline-flex; align-items: center; gap: 5px; color: var(--text-label); font-size: var(--fs-label); margin-right: 2px; }
+.suggestions-label svg { width: 14px; height: 14px; color: var(--accent); }
+.suggestions-keys { margin-left: auto; font-size: var(--fs-fine); color: var(--text-muted); display: inline-flex; gap: 6px; align-items: center; }
+
+/* Hint row (proposed): Ace's observation plus up to two actions */
+.hint-slot:empty { display: none; }
+.hint {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--accent-soft); border-radius: var(--r-lg);
+  padding: 7px 6px 7px 12px; font-size: var(--fs-control);
+  animation: rise var(--motion-base) var(--ease-out);
+}
+.hint > svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+.hint-text { flex: 1; min-width: 0; }
+.hint .btn-secondary { border-color: transparent; }
+.hint-dismiss { width: 28px; height: 28px; color: var(--text-muted); }
+.hint-dismiss svg { width: 16px; height: 16px; }
+
+/* Bottom bar */
+.composer-bar { display: flex; align-items: center; gap: var(--s-2); }
+.add-wrap { position: relative; }
+.composer-bar .icon-btn { color: #4a4542; }
+.menu {
+  position: absolute; left: 0; bottom: calc(100% + 8px); min-width: 220px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-raised); padding: 6px; z-index: var(--z-popover);
+  animation: rise var(--motion-base) var(--ease-out);
+}
+.menu-label { margin: 4px 10px 4px; font-size: var(--fs-label); color: var(--text-secondary); }
+.menu button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-md); text-align: left; font-size: var(--fs-control); }
+.menu button svg { width: 18px; height: 18px; }
+.menu button:hover, .menu button:focus-visible { background: var(--surface-muted); outline-offset: -2px; }
+
+.modes {
+  margin-left: auto; display: flex; align-items: center; gap: 2px;
+  background: var(--surface-control); border-radius: var(--r-pill); padding: 3px;
+}
+.mode {
+  height: 28px; min-width: 32px; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: var(--r-pill); color: #4a4542; font-size: var(--fs-control);
+  transition: background-color var(--motion-fast) var(--ease-out);
+}
+.mode svg { width: 17px; height: 17px; }
+.mode:hover:not(.is-on) { background: rgb(0 0 0 / 0.05); }
+.mode.is-on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); padding: 0 12px 0 10px; }
+.mode:focus-visible { border-radius: var(--r-pill); }
+
+.send {
+  width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: #fff; flex: none;
+  transition: background-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.send svg { width: 18px; height: 18px; }
+.send:hover:not(:disabled) { background: var(--accent-hover); }
+.send:active:not(:disabled) { transform: scale(0.94); }
+.send:disabled { background: var(--disabled); }
+.send:focus-visible { border-radius: 50%; }
+
+/* Attachment tile (screenshot 05) */
+.attachment {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface-attachment); border-radius: var(--r-lg);
+  padding: 7px 6px 7px 7px; max-width: 320px;
+  animation: rise var(--motion-base) var(--ease-out);
+}
+.attachment-thumbs { display: flex; flex: none; }
+.attachment-thumbs img { width: 40px; height: 40px; object-fit: cover; border-radius: var(--r-md); }
+.attachment-thumbs.is-stack img { width: 36px; height: 36px; border: 2px solid var(--surface-attachment); margin-left: -16px; border-radius: 8px; }
+.attachment-thumbs.is-stack img:first-child { margin-left: 0; }
+.attachment-thumbs.is-stack img:nth-child(1) { transform: rotate(-4deg); }
+.attachment-thumbs.is-stack img:nth-child(3) { transform: rotate(4deg); }
+.attachment-text { display: flex; flex-direction: column; min-width: 0; padding-right: 4px; }
+.attachment-name { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-control); font-weight: var(--fw-medium); line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.attachment-name svg { width: 14px; height: 14px; color: var(--text-muted); flex: none; }
+.attachment-meta { font-size: var(--fs-fine); line-height: var(--lh-fine); color: var(--text-muted); }
+.attachment-remove { width: 26px; height: 26px; color: var(--text-muted); }
+.attachment-remove svg { width: 15px; height: 15px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.attachment-thumbs.is-tab { display: grid; place-items: center; background: var(--chip); color: var(--accent); }
+.attachment-thumbs.is-tab svg { width: 20px; height: 20px; }
+
+/* Keyboard focus: ring the whole composer, since the textarea draws none */
+.composer:has(textarea:focus-visible) { box-shadow: var(--shadow-raised, 0 2px 8px rgb(0 0 0 / 0.08)), 0 0 0 2px var(--accent); }
+
+/* Typing suggestions under the homepage composer, as in Ace (screenshot, Dec 31). */
+.composer { position: relative; }
+.composer-drop { margin: 8px -4px -4px; padding: 6px 0 2px; list-style: none; border-top: 1px solid var(--border); }
+.composer-drop li { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: var(--r-md, 8px); cursor: pointer; color: var(--text); font-size: var(--fs-control); }
+.composer-drop li:first-child, .composer-drop li:hover { background: var(--surface-hover, #f6efe9); }
+.composer-drop svg { width: 18px; height: 18px; color: var(--text-muted); flex: none; }

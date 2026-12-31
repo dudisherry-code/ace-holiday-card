@@ -1,0 +1,37 @@
+.home { position: absolute; inset: 0; overflow: hidden; }
+.home-center {
+  position: relative; z-index: 1; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 22px; padding: 0 0 4vh;
+}
+/* Ace's welcome is dark on a daytime sky. The festive sky is dark, so it turns white. */
+.welcome {
+  margin: 0; font-size: var(--fs-welcome); line-height: var(--lh-welcome); font-weight: var(--fw-regular);
+  color: var(--text-on-image); text-shadow: 0 1px 2px rgb(10 20 60 / 0.35), 0 2px 18px rgb(10 20 60 / 0.35);
+  text-align: center;
+}
+.home-corner {
+  position: absolute; top: 12px; right: 12px; z-index: 1;
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.75); border-radius: var(--r-md);
+  color: #fff; background: rgb(255 255 255 / 0.08);
+}
+.home-corner svg { width: 18px; height: 18px; }
+.home-personalize {
+  position: absolute; right: 22px; bottom: 22px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px;
+  background: var(--surface); border-radius: var(--r-md); font-size: var(--fs-control);
+  box-shadow: var(--shadow-raised);
+}
+.home-personalize svg { width: 18px; height: 18px; }
+.home-disclaimer {
+  position: absolute; left: 0; right: 0; bottom: 14px; z-index: 1; margin: 0;
+  text-align: center; font-size: var(--fs-fine); color: #fff; text-shadow: 0 1px 4px rgb(10 20 60 / 0.5);
+  pointer-events: none;
+}
+/* Next homepage: pick up where she left off */
+.carry { width: var(--content-w); max-width: calc(100% - 48px); margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.carry-tile { display: flex; gap: 10px; align-items: center; min-height: 42px; padding: 0 14px; border-radius: var(--r-md, 8px); background: #fff; border: 1px solid var(--border); font: inherit; font-size: var(--fs-control); color: var(--text); text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carry-tile:hover { background: var(--surface-hover, #f6f4f2); }
+.carry-tile svg { width: 17px; height: 17px; color: var(--text-muted); flex: none; }
+.carry-tile.is-seasonal svg { color: var(--accent); }

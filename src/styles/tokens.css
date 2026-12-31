@@ -1,0 +1,97 @@
+/*
+  Design tokens. The single source for every color, size, radius, shadow and
+  timing in the prototype. Values come from DESIGN-SYSTEM.md, which records
+  how each one was found (measured, estimated or proposed).
+  Components use these variables only, never raw values.
+*/
+:root {
+  /* Surfaces: measured from the Ace screenshots */
+  --tab-strip: #f3dfd2;
+  --toolbar: #fff8f6;
+  --sidebar: #fff8f3;
+  --canvas: #fffdfa;
+  --surface: #ffffff;
+  --surface-muted: #fbf6f4;
+  --surface-attachment: #faf5f1;
+  --surface-control: #f2f0ee;      /* Ace's mode group and Edit Image pill */
+  --bubble: #fcece4;
+  --selected: #e6dfed;
+  --chip: #f4f0ff;
+  --border: #f1e7df;
+  --border-strong: #e5dcd4;
+  --scrim: rgb(40 30 25 / 0.28);
+
+  /* Text */
+  --text: #080808;
+  --text-secondary: #6e6e6e;        /* Ace uses #828282 (3.7:1). Darkened for WCAG AA, 4.9:1 on canvas */
+  --text-muted: #666666;            /* Proposed: secondary text we add, 5.3:1 on canvas, 4.9:1 on muted surfaces */
+  --text-label: #6c6773;            /* Darkened from #8c8792 (3.5:1) for WCAG AA */
+  --text-on-image: #ffffff;
+
+  /* Accent and actions */
+  --accent: #5e5a83;
+  --accent-hover: #4f4b72;          /* Proposed */
+  --accent-soft: #f4f0ff;
+  --action: #1f1f1f;              /* near-black primary, as in Ace's shopping cards (Sherry, Dec 31; was #6e6e6e) */
+  --action-hover: #000;
+  --disabled: #cfcecd;
+  --avatar: #67507a;
+  --focus-ring: #5e5a83;
+  --image-control: rgb(255 255 255 / 0.92); /* estimated from screenshot 07 */
+  --macos-blue: #2f6fe0;            /* Native picker selection only */
+
+  /* Typography */
+  --font: 'Poppins', system-ui, -apple-system, sans-serif;
+  --fs-welcome: 32px;   --lh-welcome: 40px;
+  --fs-title: 17px;     --lh-title: 24px;
+  --fs-body: 15px;      --lh-body: 22px;
+  --fs-composer: 16px;  --lh-composer: 28px;
+  --fs-control: 14px;   --lh-control: 20px;
+  --fs-label: 13px;     --lh-label: 18px;
+  --fs-fine: 12px;      --lh-fine: 16px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 500; /* Ace uses medium at most: no extra-bold text */
+
+  /* Layout: estimated from the screenshots at 1496 × 967 CSS px */
+  --tabstrip-h: 41px;
+  --toolbar-h: 47px;
+  --sidebar-w: 290px;
+  --sidebar-collapsed-w: 0px;
+  --content-w: 760px;
+  --canvas-gap: 6px;
+
+  /* Spacing, 4 px grid */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+
+  /* Shape */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+
+  /* Elevation: Ace is nearly flat, so one shadow for raised surfaces */
+  --shadow-raised: 0 1px 2px rgb(60 40 30 / 0.06), 0 6px 20px rgb(60 40 30 / 0.08);
+  --shadow-dialog: 0 2px 6px rgb(0 0 0 / 0.12), 0 24px 60px rgb(0 0 0 / 0.22);
+
+  /* Layers */
+  --z-canvas: 0; --z-composer: 10; --z-toolbar: 20; --z-popover: 30; --z-toast: 40; --z-dialog: 50;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-panel: 280ms;
+  --motion-exit: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-base: 1ms;
+    --motion-panel: 1ms;
+    --motion-exit: 1ms;
+  }
+}

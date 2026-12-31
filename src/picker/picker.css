@@ -1,0 +1,59 @@
+/* Native macOS panel, so it uses the system look rather than Ace tokens (screenshot 04). */
+.picker-scrim {
+  position: fixed; inset: 0; z-index: var(--z-dialog);
+  background: rgb(80 70 65 / 0.28);
+  display: grid; place-items: center;
+  animation: fade var(--motion-base) var(--ease-out);
+}
+.picker {
+  width: 704px; height: 360px; display: grid; grid-template-columns: 130px 1fr;
+  border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: var(--shadow-dialog), 0 0 0 0.5px rgb(0 0 0 / 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  font-size: 13px; line-height: 16px; color: #1d1d1f;
+  animation: sheet var(--motion-panel) var(--ease-out);
+}
+.picker svg { width: 15px; height: 15px; flex: none; }
+.picker-side { background: #ececec; padding: 12px 8px; display: flex; flex-direction: column; gap: 1px; overflow: hidden; }
+.picker-side p { margin: 10px 6px 3px; font-size: 11px; font-weight: 600; color: #636367; }
+.picker-side button { display: flex; align-items: center; gap: 7px; padding: 4px 6px; border-radius: 6px; text-align: left; }
+.picker-side button svg { color: var(--macos-blue); }
+.picker-side button.is-on { background: var(--macos-blue); color: #fff; }
+.picker-side button.is-on svg { color: #fff; }
+
+.picker-main { display: flex; flex-direction: column; min-width: 0; }
+.picker-toolbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e5e5e5; }
+.picker-nav { display: flex; background: #f2f2f2; border-radius: 6px; }
+.picker-nav button { width: 26px; height: 24px; display: grid; place-items: center; }
+.picker-nav button:disabled { color: #c4c4c4; }
+.picker-where { flex: 1; display: inline-flex; align-items: center; gap: 6px; justify-content: center; background: #f2f2f2; border-radius: 6px; height: 24px; max-width: 220px; margin: 0 auto; }
+.picker-where svg:first-child { color: #4a9ff5; fill: #8ac2fa; }
+.picker-where svg:last-child { margin-left: auto; color: #636367; width: 12px; height: 12px; margin-right: 6px; }
+.picker-search { display: inline-flex; align-items: center; gap: 5px; color: #636367; border: 1px solid #e0e0e0; border-radius: 6px; height: 24px; padding: 0 8px; width: 150px; }
+
+.picker-head, .picker-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 92px 128px; gap: 8px; padding: 0 14px 0 20px; align-items: center; }
+.picker-head { height: 24px; color: #636367; font-size: 11.5px; border-bottom: 1px solid #ececec; }
+.picker-list { flex: 1; overflow-y: auto; padding: 4px 6px; }
+.picker-list:focus-visible { outline: 2px solid var(--macos-blue); outline-offset: -2px; border-radius: 0; }
+.picker-row { height: 24px; border-radius: 5px; padding: 0 8px 0 14px; cursor: default; user-select: none; }
+.picker-row:nth-child(even) { background: #f6f6f6; }
+.picker-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picker-row > span:not(:first-child) { color: #6e6e73; }
+.picker-row.is-sel { background: var(--macos-blue); color: #fff; }
+.picker-row.is-sel > span { color: #fff; }
+.picker-row.is-dim { color: #b8b8bd; }
+.picker-row.is-dim > span { color: #b8b8bd; }
+.picker-name { display: flex; align-items: center; gap: 7px; }
+.picker-name img { width: 18px; height: 18px; object-fit: cover; border-radius: 3px; flex: none; }
+.picker-folder { color: #4a9ff5; fill: #8ac2fa; }
+.picker-redacted { display: inline-block; width: 150px; height: 13px; border-radius: 3px; background: #d4cfcc; }
+
+.picker-foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid #e5e5e5; }
+.picker-tip { flex: 1; color: #636367; font-size: 12px; }
+.mac-btn { height: 24px; padding: 0 14px; border-radius: 6px; background: #f2f2f2; box-shadow: 0 0.5px 1px rgb(0 0 0 / 0.2); }
+.mac-btn.is-default { background: var(--macos-blue); color: #fff; }
+.mac-btn:disabled { background: #f2f2f2; color: #b8b8bd; box-shadow: none; }
+.mac-btn:focus-visible { outline: 3px solid rgb(47 111 224 / 0.5); outline-offset: 1px; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes sheet { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }

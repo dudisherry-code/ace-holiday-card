@@ -1,0 +1,94 @@
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  border-radius: var(--r-md);
+  font-size: var(--fs-control); line-height: var(--lh-control); font-weight: var(--fw-medium);
+  border: 1px solid transparent; white-space: nowrap;
+  transition: background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-md { height: 32px; padding: 0 var(--s-3); }
+.btn-sm { height: 28px; padding: 0 10px; font-size: var(--fs-label); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn-primary { background: var(--action); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--action-hover); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); border-color: var(--border-strong); }
+.btn-secondary:hover:not(:disabled) { background: var(--surface-muted); }
+.btn-ghost { background: transparent; }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-muted); }
+.btn:disabled { background: var(--disabled); border-color: var(--disabled); color: rgb(255 255 255 / 0.85); cursor: not-allowed; }
+.btn-secondary:disabled, .btn-ghost:disabled { background: transparent; border-color: var(--border); color: var(--text-muted); }
+.btn-ghost:disabled, .btn-secondary:disabled { background: transparent; color: var(--text-secondary); border-color: var(--border); }
+
+/* Icon buttons: 32 × 32 target, 20 px icon */
+.icon-btn {
+  width: 32px; height: 32px; display: inline-grid; place-items: center; flex: none;
+  border-radius: var(--r-md); color: #3d3936;
+  transition: background-color var(--motion-fast) var(--ease-out);
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn:hover:not(:disabled) { background: rgb(0 0 0 / 0.05); }
+.icon-btn:active:not(:disabled) { background: rgb(0 0 0 / 0.08); }
+.icon-btn:disabled { color: var(--disabled); }
+
+/* Suggestion pills, as under Ace's results (31 px, full radius) */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 31px; padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border); background: var(--canvas);
+  font-size: var(--fs-control); font-weight: var(--fw-medium); white-space: nowrap;
+  transition: background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.pill svg { width: 16px; height: 16px; flex: none; }
+.pill:hover { background: var(--surface-muted); }
+.pill:active { transform: scale(0.97); }
+.pill:focus-visible { border-radius: var(--r-pill); }
+.pill.is-selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* Proposed: text Ace suggests. Dashed, so it never reads as her own words. */
+.pill-suggest {
+  height: 28px; padding: 0 var(--s-3);
+  border: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  background: transparent; color: var(--accent);
+}
+.pill-suggest:hover { background: var(--accent-soft); border-style: solid; }
+
+.kbd {
+  font: inherit; font-size: 11px; line-height: 16px; color: var(--text-label);
+  border: 1px solid var(--border-strong); border-bottom-width: 2px;
+  border-radius: var(--r-xs); padding: 0 5px; background: var(--surface);
+}
+
+.ace-mark { flex: none; }
+
+/* Popover (shared) */
+.pop-trigger { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 6px 0 8px; border-radius: var(--r-md); font-size: var(--fs-label); white-space: nowrap; }
+.pop-trigger:hover, .pop-trigger.is-open { background: var(--surface-control); }
+.pop-trigger svg { width: 15px; height: 15px; }
+.pop-trigger .pop-caret { width: 13px; height: 13px; color: var(--text-muted); }
+.popover { position: fixed; z-index: var(--z-popover); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-raised); padding: 8px; animation: pop var(--motion-base) var(--ease-out); }
+.popover .pop-list { display: flex; flex-direction: column; gap: 2px; }
+.popover .pop-list button { text-align: left; padding: 7px 10px; border-radius: var(--r-md); font-size: var(--fs-control); }
+.popover .pop-list button:hover { background: var(--surface-muted); }
+.popover .pop-h { margin: 2px 4px 6px; font-size: var(--fs-fine); color: var(--text-label); }
+@keyframes pop { from { opacity: 0; } }
+
+/* Checkboxes (Sherry, Dec 31): one Ace style instead of the browser's purple default.
+   A rounded square, near-black when checked with a white tick, a visible focus ring. */
+input[type='checkbox'] {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none;
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid #8c8c8c; background: #fff center / 12px 12px no-repeat;
+  cursor: pointer; transition: background-color 120ms ease, border-color 120ms ease;
+}
+input[type='checkbox']:hover { border-color: var(--text, #1f1f1f); }
+input[type='checkbox']:checked {
+  background-color: var(--action); border-color: var(--action);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+input[type='checkbox']:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+input[type='checkbox']:disabled { opacity: 0.45; cursor: default; }
+@media (prefers-reduced-motion: reduce) { input[type='checkbox'] { transition: none; } }

@@ -1,0 +1,264 @@
+/* Card layers. Sizes use container units so a card looks the same at any width. */
+/* The outer box is the size container; the inner layer holds the layout, so
+   its cqw units always measure the card itself, at any size and in any parent. */
+.card {
+  container-type: size;
+  position: relative; aspect-ratio: 5 / 4; flex: none; min-width: 0; min-height: 0; max-width: 100%;
+  background: var(--frame); color: var(--ink);
+  border-radius: 1.4% / 1.75%; overflow: hidden;
+  text-align: center;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.card-in {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; gap: 3cqw;
+  padding: 5cqw 5cqw 3.5cqw;
+}
+.card-photos { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 2cqw; }
+.photos-2 .card-photos { grid-template-columns: 1fr 1fr; }
+.card-photo { position: relative; overflow: hidden; border-radius: 0.6cqw; background: #ddd; }
+.card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; user-select: none; }
+.card-empty {
+  border: 0.35cqw dashed color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 0.6cqw;
+  display: grid; place-items: center; font: 500 2.6cqw/1.2 var(--font); color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+/* A soft winter glow: a cool wash and a light dusting of snow. Faces untouched. */
+.card-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 0.9) 0.35cqw, transparent 0.5cqw) 0 0 / 9cqw 9cqw,
+    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 0.75) 0.25cqw, transparent 0.4cqw) 0 0 / 13cqw 11cqw,
+    linear-gradient(180deg, rgb(190 214 255 / 0.32), rgb(190 214 255 / 0.08) 60%, rgb(255 255 255 / 0.12));
+  mix-blend-mode: screen;
+}
+.card-text { display: flex; flex-direction: column; align-items: center; gap: 1cqw; }
+.card-greeting { line-height: 1.1; padding: 0 2cqw; overflow-wrap: anywhere; }
+.card-greeting.size-S { font-size: 6.5cqw; }
+.card-greeting.size-M { font-size: 8.5cqw; }
+.card-greeting.size-L { font-size: 10.5cqw; }
+.card-signature { font: 400 3.1cqw/1.3 var(--font); opacity: 0.9; min-height: 1em; }
+.card-signature.is-empty { opacity: 0.45; font-style: italic; }
+.card-over { position: absolute; left: 0; right: 0; top: 6%; display: flex; justify-content: center; pointer-events: none; }
+.card-over .card-greeting { pointer-events: auto; text-shadow: 0 0.3cqw 2cqw rgb(0 0 0 / 0.45); }
+
+/* Looks */
+.look-classic .card-photos { outline: 0.3cqw solid var(--accent); outline-offset: 1.6cqw; margin: 1.6cqw; }
+.look-cozy .card-in { box-shadow: inset 0 3cqw 0 var(--accent); padding-top: 7cqw; }
+.look-modern .card-in { padding: 3.5cqw 3.5cqw 3cqw; }
+.look-modern .card-greeting { letter-spacing: -0.02em; }
+.look-snowy .card-in {
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.95) 0.3cqw, transparent 0.45cqw) 0 0 / 6cqw 6.5cqw,
+    radial-gradient(circle, rgb(255 255 255 / 0.7) 0.2cqw, transparent 0.35cqw) 3cqw 3cqw / 6cqw 6.5cqw,
+    var(--frame);
+}
+.look-foldline .card-in { box-shadow: inset 0 0 0 0.25cqw #e8e2da; }
+
+/* Interactive (canvas) */
+.card.is-interactive { cursor: default; }
+.card-part { outline: 0.25cqw dashed transparent; outline-offset: 0.8cqw; border-radius: 0.6cqw; cursor: pointer; transition: outline-color var(--motion-fast) var(--ease-out); }
+.card-part:hover { outline-color: color-mix(in srgb, var(--focus-ring) 55%, transparent); }
+.card-part.is-selected { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.card-part:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.card.frame-selected { box-shadow: 0 0 0 2px var(--focus-ring), 0 1px 2px rgb(0 0 0 / 0.08); }
+.card-frame-handle { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.card:has(> .card-frame-handle:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Compositions (proposed). Framed is the default above. */
+.layout-full .card-in { padding: 0; gap: 0; }
+.layout-full .card-photos { position: absolute; inset: 0; margin: 0; outline: none; }
+.layout-full .card-photo { border-radius: 0; }
+.layout-full .card-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 10cqw 4cqw 4cqw; background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.5)); }
+.layout-full .card-text .card-greeting { text-shadow: 0 0.3cqw 1.6cqw rgb(0 0 0 / 0.35); }
+.layout-full.look-cozy .card-in { box-shadow: none; }
+.layout-split .card-in { flex-direction: row; align-items: stretch; padding: 4.5cqw; gap: 4.5cqw; }
+.layout-split .card-photos { flex: 0 0 56%; }
+.layout-split.look-cozy .card-in { padding-top: 7cqw; }
+.layout-split .card-text { flex: 1; justify-content: center; gap: 2.5cqw; }
+.layout-split .card-greeting { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.layout-split .card-greeting.size-S { font-size: 4.6cqw; }
+.layout-split .card-greeting.size-M { font-size: 5.6cqw; }
+.layout-split .card-greeting.size-L { font-size: 6.6cqw; }
+.layout-split.look-classic .card-photos { margin: 1.6cqw; }
+
+/* Illustrated looks and photo effects (card/art.ts). SVG strings are our own, static content. */
+.card-scene, .card-fx { position: absolute; inset: 0; pointer-events: none; }
+.card-scene svg, .card-fx svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- The five creative directions' compositions (proposed) ---------- */
+.card-kicker { font: 600 1.7cqw/1.2 'Poppins', system-ui, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.75; }
+
+/* Modern editorial: photo bleeds off the left edge, a text column with big italic type */
+.layout-editorial .card-in { flex-direction: row; padding: 0; gap: 0; }
+.layout-editorial .card-photos { flex: 0 0 58%; }
+.layout-editorial .card-photo { border-radius: 0; }
+.layout-editorial .card-text { flex: 1; align-items: flex-start; justify-content: flex-end; text-align: left; padding: 6cqw 5cqw 6cqw 5.5cqw; gap: 2.4cqw; }
+.layout-editorial .card-greeting { padding: 0; line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: normal; }
+.layout-editorial .card-greeting.size-S { font-size: 7.4cqw; }
+.layout-editorial .card-greeting.size-M { font-size: 8.8cqw; }
+.layout-editorial .card-greeting.size-L { font-size: 10.2cqw; }
+.layout-editorial .card-signature { font-size: 2.2cqw; letter-spacing: 0.08em; text-transform: uppercase; border-top: 0.25cqw solid currentColor; padding-top: 1.6cqw; align-self: stretch; text-align: left; }
+.layout-editorial .card-kicker { order: -1; margin-bottom: auto; }
+
+/* Year in review: six photos and a title tile */
+.layout-collage .card-in {
+  display: grid; padding: 2.4cqw; gap: 1.4cqw;
+  grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr;
+  grid-template-areas: "a a t t" "a a b c" "d e f f";
+}
+.layout-collage .card-photos { display: contents; }
+.layout-collage .card-photo { border-radius: 0.8cqw; }
+.layout-collage .card-photo:nth-child(1) { grid-area: a; }
+.layout-collage .card-photo:nth-child(2) { grid-area: b; }
+.layout-collage .card-photo:nth-child(3) { grid-area: c; }
+.layout-collage .card-photo:nth-child(4) { grid-area: d; }
+.layout-collage .card-photo:nth-child(5) { grid-area: e; }
+.layout-collage .card-photo:nth-child(6) { grid-area: f; }
+.layout-collage .card-photo:nth-child(n+7) { display: none; }
+.layout-collage .card-text { grid-area: t; background: var(--accent); border-radius: 0.8cqw; align-items: flex-start; justify-content: center; text-align: left; padding: 2.6cqw 3.4cqw; gap: 1cqw; }
+.layout-collage .card-greeting { padding: 0; line-height: 1; }
+.layout-collage .card-greeting.size-S { font-size: 4.8cqw; }
+.layout-collage .card-greeting.size-M { font-size: 5.8cqw; }
+.layout-collage .card-greeting.size-L { font-size: 6.8cqw; }
+.layout-collage .card-signature { font-size: 2.1cqw; }
+
+/* Playful graphic: round crop on a color field, big uppercase type */
+.layout-graphic .card-in { flex-direction: row; align-items: center; padding: 7cqw 6cqw; gap: 4cqw; }
+.layout-graphic .card-photos { flex: 0 0 auto; width: 40cqw; height: 40cqw; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1.4cqw var(--ink), 1.6cqw 1.6cqw 0 1.4cqw var(--accent); }
+.layout-graphic .card-photo { border-radius: 50%; }
+.layout-graphic .card-text { flex: 1; min-width: 0; align-items: flex-start; text-align: left; gap: 2cqw; }
+.layout-graphic .card-greeting { padding: 0; line-height: 0.95; letter-spacing: -0.01em; overflow-wrap: normal; }
+.layout-graphic .card-greeting.size-S { font-size: 5.2cqw; }
+.layout-graphic .card-greeting.size-M { font-size: 6cqw; }
+.layout-graphic .card-greeting.size-L { font-size: 6.8cqw; }
+.layout-graphic .card-signature { font-weight: 600; font-size: 2.6cqw; background: var(--accent); color: #1c1c1c !important; padding: 0.6cqw 1.6cqw; border-radius: 99px; opacity: 1; }
+
+/* Elegant handwritten: a tilted snapshot taped to paper, and a handwritten note */
+.layout-polaroid .card-in { flex-direction: row; align-items: center; padding: 6cqw 6cqw; gap: 5cqw; }
+.layout-polaroid .card-photos { flex: 0 0 50%; height: 78%; background: #fff; padding: 1.8cqw 1.8cqw 7cqw; transform: rotate(-3deg); box-shadow: 0 1.2cqw 2.6cqw rgb(60 40 20 / 0.22); border-radius: 0.3cqw; overflow: visible; }
+.layout-polaroid .card-photos::before { content: ''; position: absolute; z-index: 1; top: -2cqw; left: 50%; width: 15cqw; height: 4.2cqw; transform: translateX(-50%) rotate(2deg); background: rgb(236 222 190 / 0.82); box-shadow: 0 0.2cqw 0.6cqw rgb(0 0 0 / 0.08); }
+.layout-polaroid .card-photo { border-radius: 0.2cqw; }
+.layout-polaroid .card-text { flex: 1; align-items: flex-start; text-align: left; gap: 2.4cqw; transform: rotate(-2deg); }
+.layout-polaroid .card-greeting { padding: 0; line-height: 1.05; overflow-wrap: normal; }
+.layout-polaroid .card-greeting.size-S { font-size: 7.4cqw; }
+.layout-polaroid .card-greeting.size-M { font-size: 8.6cqw; }
+.layout-polaroid .card-greeting.size-L { font-size: 9.8cqw; }
+.layout-polaroid .card-signature { font: 600 4.2cqw/1.2 'Dancing Script', cursive; }
+.layout-polaroid .card-text::after { content: ''; width: 18cqw; height: 0.25cqw; background: var(--accent); opacity: 0.6; border-radius: 99px; }
+
+/* ---------- Richer directions (December 30) ---------- */
+.card-front { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.card-front svg, .card-scene svg { width: 100%; height: 100%; display: block; }
+/* Hand-painted ribbon: an arched photo under a painted bow */
+.layout-arch .card-in { display: block; padding: 0; }
+.layout-arch .card-photos { position: absolute; left: 26cqw; top: 10cqw; width: 48cqw; height: 44cqw; border-radius: 24cqw 24cqw 0.8cqw 0.8cqw; overflow: hidden; box-shadow: 0 0 0 0.6cqw #fffaf1, 0 0 0 0.85cqw var(--accent); }
+.layout-arch .card-photo { border-radius: 0; }
+.layout-arch .card-text { position: absolute; left: 10cqw; right: 10cqw; top: 58cqw; gap: 1.2cqw; }
+.layout-arch .card-greeting { padding: 0; }
+.layout-arch .card-greeting.size-S { font-size: 6cqw; } .layout-arch .card-greeting.size-M { font-size: 7.2cqw; } .layout-arch .card-greeting.size-L { font-size: 8.4cqw; }
+.layout-arch .card-signature { font-size: 2.4cqw; letter-spacing: 0.14em; text-transform: uppercase; }
+/* Snow globe: her photo inside the glass, the greeting beside it */
+.layout-globe .card-in { display: block; padding: 0; }
+.layout-globe .card-photos { position: absolute; left: 9.5cqw; top: 11.5cqw; width: 47cqw; height: 47cqw; border-radius: 50%; overflow: hidden; }
+.layout-globe .card-photo { border-radius: 0; }
+.layout-globe .card-text { position: absolute; left: 60cqw; right: 5cqw; top: 12cqw; bottom: 24cqw; justify-content: center; gap: 2cqw; }
+.layout-globe .card-greeting { padding: 0; line-height: 1.05; }
+.layout-globe .card-greeting.size-S { font-size: 7cqw; } .layout-globe .card-greeting.size-M { font-size: 8.4cqw; } .layout-globe .card-greeting.size-L { font-size: 9.8cqw; }
+.layout-globe .card-signature { font-size: 2.6cqw; color: var(--accent) !important; }
+/* Watercolor portrait: the painting melts into the paper */
+.layout-painted .card-in { padding: 0; gap: 0; }
+.layout-painted .card-photos { flex: 0 0 62cqw; -webkit-mask-image: radial-gradient(ellipse 70% 68% at 50% 47%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 70% 68% at 50% 47%, #000 62%, transparent 100%); }
+.layout-painted .card-photo { border-radius: 0; background: transparent; }
+.layout-painted .card-text { flex: 1; justify-content: center; padding-bottom: 3cqw; gap: 0.8cqw; }
+.layout-painted .card-greeting.size-S { font-size: 5.6cqw; } .layout-painted .card-greeting.size-M { font-size: 6.6cqw; } .layout-painted .card-greeting.size-L { font-size: 7.6cqw; }
+.layout-painted .card-signature { font-size: 2.4cqw; }
+/* Holiday scene: the generated scene full bleed, the greeting over a soft shade */
+.layout-cinema .card-in { padding: 0; }
+.layout-cinema .card-photos { position: absolute; inset: 0; }
+.layout-cinema .card-photo { border-radius: 0; }
+.layout-cinema .card-photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgb(18 10 6 / 0.74) 100%); pointer-events: none; }
+.layout-cinema .card-text { position: absolute; left: 6cqw; right: 32cqw; bottom: 5.5cqw; align-items: flex-start; text-align: left; gap: 1.2cqw; z-index: 1; }
+.layout-cinema .card-greeting { padding: 0; text-shadow: 0 0.3cqw 2cqw rgb(0 0 0 / 0.45); }
+.layout-cinema .card-greeting.size-S { font-size: 6.6cqw; } .layout-cinema .card-greeting.size-M { font-size: 8cqw; } .layout-cinema .card-greeting.size-L { font-size: 9.4cqw; }
+.layout-cinema .card-signature { font-size: 2.6cqw; text-shadow: 0 0.2cqw 1cqw rgb(0 0 0 / 0.5); }
+/* Vintage postcard: the photo is a perforated stamp (drawn in postcardBack), message on the right */
+.layout-postcard .card-in { display: block; padding: 0; }
+.layout-postcard .card-photos { position: absolute; left: 8.4cqw; top: 10.4cqw; width: 43.2cqw; height: 59.2cqw; }
+.layout-postcard .card-photo { border-radius: 0; }
+.layout-postcard .card-text { position: absolute; left: 61cqw; right: 6cqw; top: 22cqw; gap: 1.6cqw; text-align: left; align-items: flex-start; }
+.layout-postcard .card-greeting { padding: 0; text-align: left; line-height: 1.05; }
+.layout-postcard .card-greeting.size-S { font-size: 6.2cqw; } .layout-postcard .card-greeting.size-M { font-size: 7.4cqw; } .layout-postcard .card-greeting.size-L { font-size: 8.6cqw; }
+.layout-postcard .card-signature { font-size: 2.6cqw; text-align: left; }
+
+/* Craft (Sherry, Dec 30): printed card stock. A fine paper grain and a faint edge tone over
+   every layout, a layered shadow as if the card lies on a surface, hairline print edges on
+   photos, and finished typography. The same grain is drawn into the downloaded PNG. */
+.card {
+  box-shadow: 0 0.5px 1px rgb(40 30 20 / 0.10), 0 3px 8px -2px rgb(40 30 20 / 0.10), 0 14px 32px -14px rgb(40 30 20 / 0.28);
+  text-rendering: optimizeLegibility; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+.card::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 60%, rgb(80 60 40 / 0.07) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, 220px 220px;
+  mix-blend-mode: multiply; opacity: 0.55;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.06);
+}
+.card-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.07), inset 0 0.4cqw 1.2cqw rgb(0 0 0 / 0.06); }
+.layout-painted .card-photo::after, .layout-cinema .card-photo::after, .layout-globe .card-photo::after { box-shadow: none; }
+.card-photo img { filter: saturate(1.05) contrast(1.03); image-rendering: auto; }
+.card-greeting { text-wrap: balance; font-feature-settings: "kern", "liga", "calt"; letter-spacing: -0.005em; }
+.card-signature { letter-spacing: 0.02em; }
+.card.frame-selected { box-shadow: 0 0 0 2px var(--focus-ring), 0 3px 8px -2px rgb(40 30 20 / 0.10); }
+/* A larger hit area for small parts (an empty signature was 10px tall), without moving the layout. */
+:where(.card.is-interactive .card-part) { position: relative; }
+.card.is-interactive .card-part::before { content: ''; position: absolute; inset: -8px -6px; }
+
+/* Bring it to life: a slow drift inside the photo's own frame (arch, circle, stamp or tilt stay intact),
+   with a soft moving light. `scale` and `translate` compose with the photo's own adjust transform. */
+.card-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.card-photo.is-alive img { animation: alive-drift 6s ease-in-out infinite; }
+.card-photo.is-alive::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgb(255 240 210 / 0.16) 50%, transparent 70%); background-size: 250% 100%; animation: alive-light 6s ease-in-out infinite; }
+.card-photo.is-paused img, .card-photo.is-paused::before, .card-photo.is-paused video { animation-play-state: paused; }
+@keyframes alive-drift { 0%, 100% { scale: 1.04; translate: -1% 0.6%; } 50% { scale: 1.09; translate: 1.2% -0.8%; } }
+@keyframes alive-light { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .card-photo.is-alive img, .card-photo.is-alive::before { animation: none; } }
+
+/* Her own background and frame. The background replaces the direction's scene; the frame sits over the card. */
+.card-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+.card:has(.card-bg-img) > .card-in, .card:has(.card-bg-img) > *:not(.card-bg-img):not(.card-frame-img) { position: relative; z-index: 1; }
+.card-frame-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 5; pointer-events: none; }
+
+/* Her note, added when she shares: handwritten on a paper tag at the bottom, the same in the PNG. */
+.card-note { position: absolute; left: 50%; bottom: 2.4cqw; transform: translateX(-50%); max-width: calc(100% - 16cqw); padding: 0.5cqw 2cqw; border-radius: 0.8cqw; background: rgb(255 253 248 / 0.94); box-shadow: 0 0.3cqw 1cqw rgb(0 0 0 / 0.18); font: 600 3.4cqw/1.6 'Dancing Script', cursive; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 4; }
+
+/* Festive wreath: the whole photo, the garland drawn over its edges (wreathFront), the greeting on the banner. Mirrors WREATH_BANNER in art3.ts. */
+.layout-wreath .card-in { display: block; padding: 0; }
+.layout-wreath .card-photos { position: absolute; inset: 0; }
+.layout-wreath .card-photo { border-radius: 0; }
+.layout-wreath .card-photo::after { box-shadow: none; }
+.layout-wreath .card-text { position: absolute; left: 28.5cqw; width: 43cqw; top: 62.4cqw; height: 9.2cqw; justify-content: center; gap: 0.2cqw; z-index: 3; }
+.layout-wreath .card-greeting { padding: 0; line-height: 1.05; white-space: nowrap; }
+.layout-wreath .card-greeting.size-S { font-size: 4.6cqw; } .layout-wreath .card-greeting.size-M { font-size: 5.4cqw; } .layout-wreath .card-greeting.size-L { font-size: 6.2cqw; }
+.layout-wreath .card-signature { font-size: 1.7cqw; letter-spacing: 0.16em; text-transform: uppercase; color: #6b4a1c !important; }
+.layout-wreath .card-front { z-index: 2; }
+/* Gold foil lettering: a metallic gradient with a pressed edge. */
+.card.is-foil .card-greeting { background: linear-gradient(178deg, #fbeab0 0%, #e2b85a 34%, #a4731f 56%, #d9ad55 74%, #f6dc93 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; filter: drop-shadow(0 0.12cqw 0 rgb(70 40 8 / 0.45)) drop-shadow(0 0 0.4cqw rgb(255 220 140 / 0.25)); }
+.card-front-img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Painted frame cards (card/frames.ts): square, her photo in the frame's own window, text in the space beside it. */
+.card.is-frame { aspect-ratio: 1; background: #f6f0e4; border-radius: 1.2%; }
+.card.is-frame .frame-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
+.card.is-frame .frame-window { position: absolute; border-radius: 0; }
+.card.is-frame .frame-mask { position: absolute; inset: 0; }
+.card.is-frame .card-photo { position: absolute; inset: 0; border-radius: 0; background: transparent; }
+.card.is-frame .card-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card.is-frame .frame-text { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.5cqw; }
+.card.is-frame .frame-greeting { line-height: 1.08; letter-spacing: 0.005em; text-wrap: balance; }
+.card.is-frame .frame-greeting span, .card.is-frame .frame-signature span { display: block; white-space: nowrap; }
+.card.is-frame .frame-dedication { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0.02em; white-space: nowrap; }
+.card.is-frame .frame-signature { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; line-height: 1.3; }
+.card.is-frame .frame-signature.is-empty { opacity: 0.55; }
+.card.is-frame .frame-rule { display: block; width: 10cqw; height: max(1px, 0.16cqw); border-radius: 1px; opacity: 0.9; }
