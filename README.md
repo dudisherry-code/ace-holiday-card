@@ -2,7 +2,7 @@
 
 A playable desktop prototype for a product design home assignment. Rachel makes a holiday card in Ace, a browser with a built-in AI chat, and keeps going from there.
 
-**Start with the walkthrough.** Add `?demo` to the URL and press Play. It drives the real interface through the whole journey in 24 steps. You can pause, change the speed or pick another path at any time. Close the bar to try it yourself. Made for desktop.
+**[Watch the walkthrough](https://ace-holiday-card.vercel.app/?demo)**: open it and press Play. It takes under 3 minutes. It drives the real interface through the whole journey in 24 steps. You can pause, change the speed or pick another path at any time. Close the bar to try it yourself. Made for desktop.
 
 ## What is real and what is simulated
 
