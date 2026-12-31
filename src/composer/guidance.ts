@@ -48,12 +48,16 @@ const DRAFT = /\b(already started|started (one|a card|it)|unfinished|half[- ]?(d
 const FIND = /\b(help|find|choose|choosing|pick|picking|select|which|best|suitable)\b[^.?!]{0,24}\b(photos?|pictures?|pics?|images?)\b/i;
 const PHOTO_WORDS = /\b(photos?|pictures?|pics?|images?|selfies?)\b/i;
 
+/** “Create an image of …” asks Ace for a new image, not for a card with her photos. */
+const IMAGE_TASK = /\b(create|make|generate|draw)\s+(an?|the)\s+(image|picture)\b/i;
+
 /** The one hint worth showing for this text, or none. */
 export function intentFor(text: string, hasPhotos: boolean): Intent {
   if (NO_PHOTOS.test(text)) return null;
   if (DRAFT.test(text)) return 'draft';
   if (hasPhotos) return null;
   if (FIND.test(text)) return 'findPhotos';
+  if (IMAGE_TASK.test(text) && !CARD.test(text)) return null;
   if (PHOTO_WORDS.test(text)) return 'needsPhotos';
   return null;
 }

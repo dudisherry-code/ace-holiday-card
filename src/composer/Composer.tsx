@@ -69,7 +69,7 @@ export function Composer() {
     const next = text + phrase;
     setText(next);
     if (immediateIntent) setIntent(intentFor(next, !!s.attachment));
-    requestAnimationFrame(() => { const el = ta.current!; el.focus(); el.setSelectionRange(next.length, next.length); setCaretAtEnd(true); });
+    requestAnimationFrame(() => { const el = ta.current; if (!el) return; el.focus(); el.setSelectionRange(next.length, next.length); setCaretAtEnd(true); });
   };
   const canSend = text.trim().length > 0 || !!s.attachment;
   const send = () => { if (canSend) dispatch({ type: 'send' }); };
